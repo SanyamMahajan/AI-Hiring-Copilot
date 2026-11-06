@@ -1,0 +1,25 @@
+@"
+.env
+.env.*
+!.env.example
+
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+backend/uploads/
+backend/resume.pdf
+
+node_modules/
+dist/
+frontend/node_modules/
+frontend/dist/
+
+.vscode/
+.idea/
+.gitignore_backup/
+
+.DS_Store
+Thumbs.db
+"@ | Set-Content -Encoding utf8 .gitignore
