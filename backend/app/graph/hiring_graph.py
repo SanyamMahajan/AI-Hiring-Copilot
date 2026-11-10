@@ -142,35 +142,24 @@ builder.add_node(
 # Define Workflow
 # ---------------------------------
 
-builder.add_edge(
-    START,
-    "resume_agent"
-)
+# Resume and JD analysis don't depend on each other -> run in parallel.
+# Match waits for both. Evaluation and interview only need the match
+# result -> run in parallel, then finish.
+#
+#   START -> resume_agent ┐                  ┌> evaluation_agent ┐
+#         -> jd_agent     ┘-> match_agent ---┤                   ├-> END
+#                                            └> interview_agent  ┘
 
-builder.add_edge(
-    "resume_agent",
-    "jd_agent"
-)
+builder.add_edge(START, "resume_agent")
+builder.add_edge(START, "jd_agent")
 
-builder.add_edge(
-    "jd_agent",
-    "match_agent"
-)
+builder.add_edge(["resume_agent", "jd_agent"], "match_agent")
 
-builder.add_edge(
-    "match_agent",
-    "evaluation_agent"
-)
+builder.add_edge("match_agent", "evaluation_agent")
+builder.add_edge("match_agent", "interview_agent")
 
-builder.add_edge(
-    "evaluation_agent",
-    "interview_agent"
-)
-
-builder.add_edge(
-    "interview_agent",
-    END
-)
+builder.add_edge("evaluation_agent", END)
+builder.add_edge("interview_agent", END)
 
 
 # ---------------------------------
